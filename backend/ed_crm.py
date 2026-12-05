@@ -101,10 +101,6 @@ def save(kind,data,ident=None,idempotency_key=None):
     return result
 
 
-def activity(company,text,channel='interno',kind='nota'):
-    return save('atividade',dict(empresa_id=company,texto=text,canal=channel,tipo_atividade=kind))
-
-
 def summary():
     leads=[x for x in store.listar_empresas() if not x.get('crm_arquivada')];opps=list_records('oportunidade');tasks=list_records('tarefa');now=store.agora()
     return dict(empresas=len(leads),reais=sum(not x['demonstracao'] for x in leads),demonstracoes=sum(x['demonstracao'] for x in leads),oportunidades=len(opps),fases=[dict(**s,total=sum(x['fase']==s['id'] for x in opps)) for s in config()],tarefas_abertas=sum(not t['concluida'] for t in tasks),vencidas=sum(bool(not t['concluida'] and t['vencimento'] and t['vencimento'][:10]<now[:10]) for t in tasks),pacotes=sum(x['total_exportacoes'] for x in leads),previas=sum(x['total_previas'] for x in leads),fonte='Registros do workspace atual; não são estimativas de vendas.')
