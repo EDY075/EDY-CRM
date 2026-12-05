@@ -17,13 +17,6 @@ export function ConnectorCards() {
     {['Criar e editar com IA','Encontrar empresas','Fotos e referências'].map(group=><section className="ed-connection-group" key={group}><h2>{group}</h2>{Object.entries(query.data.conectores).filter(([id])=>group===('openai openai_imagens voz'.split(' ').includes(id)?'Criar e editar com IA':'google firecrawl'.split(' ').includes(id)?'Encontrar empresas':'Fotos e referências')).map(([id, c]) => <details className="ed-panel ed-connection-disclosure" key={id}><summary><strong>{c.nome}</strong><span>{c.finalidade}</span><Badge tone={c.operacoes_validadas&&Object.keys(c.operacoes_validadas).length?'green':'amber'}>{c.estado==='implementacao_pendente'?'Implementação pendente':!c.credencial_presente?'Sem credencial':states[c.status_acesso||c.estado]||c.estado}</Badge></summary><ConnectorCard id={id} connector={c} /></details>)}</section>)}</>
 }
 
-export function ExtensionCards(){
-  const query=useQuery({queryKey:['ed','capacidades'],queryFn:()=>httpClient.get<{id:string;nome:string;finalidade:string;configuracao:string;docs:string}[]>('/api/ed/capacidades')})
-  if(query.isPending)return <Loading/>
-  if(query.isError)return <Erro error={query.error}/>
-  return <section className="ed-panel ed-form"><h2>Extensões futuras</h2><p>Contratos separados para versionamento, armazenamento e publicação. Nenhum envio remoto ou publicação habilitado.</p>{query.data.map(c=><details key={c.id}><summary>{c.nome} · implementação pendente</summary><p>{c.finalidade}. {c.configuracao}</p><p>Última operação: nenhuma. Consumo: não informado.</p><External url={c.docs}>Documentação oficial</External></details>)}</section>
-}
-
 function ConnectorCard({ id, connector: c }: { id: string; connector: Connector }) {
   const client = useQueryClient(), [secret, setSecret] = useState(''), [settings, setSettings] = useState(c.config), [jobId, setJobId] = useState('')
   const save = useMutation({ mutationFn: () => api.configurarIntegracao(id, { ...settings, ...(secret ? { credencial: secret } : {}) }), onSuccess: () => { setSecret(''); client.invalidateQueries({ queryKey: ['ed', 'integracoes-status'] }) } })
