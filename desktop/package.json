@@ -19,5 +19,10 @@
   },
   "dependencies": {
     "electron-updater": "^6.8.11"
+  },
+  "overrides": {
+    "minimatch@^9.0.0": "^11.0.10",
+    "minimatch@^10.0.0": "^11.0.10",
+    "tar@^7.0.0": "^8.0.2"
   }
 }
