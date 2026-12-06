@@ -4,7 +4,7 @@ google-genai==2.10.0
 openai==2.44.0
 python-dotenv==1.2.2
 keyring==25.6.0
-fpdf2==2.8.7
+fpdf2>=2.8.8
 ddgs==9.14.4
 requests==2.34.2
 pytest==9.1.1
