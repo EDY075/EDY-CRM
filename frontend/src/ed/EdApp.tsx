@@ -58,7 +58,15 @@ function Shell() {
           <Route path="/integracoes" element={<Navigate replace to="/configuracoes/conexoes" />} />
           <Route path="/configuracoes/:area?" element={<SettingsPage theme={theme}/>} />
           <Route path="/biblioteca/:area?" element={<LibraryPage/>} />
-          <Route path="*" element={<><h1>Página não encontrada</h1><NavLink to="/">Voltar às empresas</NavLink></>} />
+          <Route path="*" element={<section className="ed-panel ed-form">
+            <span className="ed-eyebrow">Erro 404</span>
+            <h1>Página não encontrada</h1>
+            <p>Confira o endereço ou escolha onde continuar.</p>
+            <div className="ed-actions">
+              <NavLink className="ed-button primary" to="/leads">Voltar às empresas</NavLink>
+              <NavLink className="ed-button" to="/">Ir para o início</NavLink>
+            </div>
+          </section>} />
         </Routes></Suspense>
       </main>
     </div>
